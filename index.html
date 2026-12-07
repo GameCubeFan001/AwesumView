@@ -102,6 +102,31 @@
     --wip-banner-bg: linear-gradient(to right, rgba(220, 38, 38, 0.14), rgba(153, 27, 27, 0.08));
   }
 
+  body.ie-theme {
+    --accent-primary: #1678bd;
+    --accent-mid: #1261a7;
+    --accent-dark: #0d4785;
+    --accent-bright: #2b9ae8;
+    --logo-grad-top: #58c4ee;
+    --logo-grad-bot: #1261a7;
+    --logo-shadow: rgba(13, 71, 133, 0.4);
+    --logo-text-shadow: rgba(9, 45, 88, 0.55);
+    --wip-banner-bg: linear-gradient(to right, rgba(43, 154, 232, 0.16), rgba(245, 179, 1, 0.14));
+    --bg-drawer: #f2f7fd;
+    --bg-featured-top: #f7fbff;
+    --bg-featured-bot: #e3effb;
+    --bg-card-hover: #f0f7ff;
+    --border-drawer: #8cb8e2;
+    --nav-grad-top: #eef6fd;
+    --nav-grad-bot: #c3ddf5;
+    --nav-text: #0f4c8a;
+    --nav-active-top: #ffffff;
+    --nav-active-bot: #d6e9fb;
+    --nav-active-text: #092d58;
+    --text-link: #0055cc;
+    --text-heading-accent: #0f4c8a;
+  }
+
   body.dark-mode {
     --bg-page: #111319;
     --bg-surface: #181b24;
@@ -176,6 +201,54 @@
     --text-heading-accent: #fca5a5;
   }
 
+  body.dark-mode.ie-theme {
+    --text-link: #60a5fa;
+    --text-heading-accent: #93c5fd;
+    --bg-drawer: #152033;
+    --bg-featured-top: #1a2740;
+    --bg-featured-bot: #121b2d;
+    --bg-card-hover: #1d2b45;
+    --border-drawer: #365785;
+    --nav-grad-top: #1d3150;
+    --nav-grad-bot: #132138;
+    --nav-text: #dbeafe;
+    --nav-active-top: #264069;
+    --nav-active-bot: #192b47;
+    --nav-active-text: #ffffff;
+  }
+
+  body.ie-theme .logo-view {
+    border: 1px solid #f5b301;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 0 0 1px rgba(245, 179, 1, 0.35), 0 1px 3px var(--logo-shadow);
+  }
+  body.ie-theme .nav-tab.active {
+    border-bottom: 2px solid #f5b301;
+  }
+
+  /* Seasonal background layer: snow in normal themes, IE icons in the IE tribute theme. */
+  #av-fall-layer {
+    position: fixed; inset: 0; overflow: hidden; pointer-events: none;
+    z-index: 9999; contain: strict;
+  }
+  .av-fall-item {
+    position: absolute; top: -12vh; display: block; pointer-events: none;
+    animation-name: av-fall-down; animation-timing-function: linear; animation-iteration-count: infinite;
+    will-change: transform; user-select: none;
+  }
+  .av-snowflake {
+    color: #d9e8f5; font-size: 14px; line-height: 1; opacity: 0.62;
+    text-shadow: 0 1px 3px rgba(55, 85, 120, 0.48);
+  }
+  .av-ie-flake { width: 19px; height: 19px; opacity: 0.68; }
+  .av-ie-flake img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  @keyframes av-fall-down {
+    from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+    to { transform: translate3d(var(--av-drift, 36px), 112vh, 0) rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #av-fall-layer { display: none !important; }
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg-page);
@@ -233,15 +306,7 @@
   }
 
   #header { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 10px; gap: 10px; flex-wrap: wrap; }
-  #logo-box { display: flex; align-items: center; gap: 9px; cursor: pointer; }
-  #logo-icon-img {
-    width: 38px; height: 38px; object-fit: contain; flex-shrink: 0;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.22));
-    transition: filter 0.15s ease;
-  }
-  body.red-theme #logo-icon-img {
-    filter: hue-rotate(92deg) saturate(1.15) drop-shadow(0 1px 2px rgba(0,0,0,0.22));
-  }
+  #logo-box { display: flex; align-items: center; gap: 0; cursor: pointer; }
   .logo-text-wrap { display: flex; flex-direction: column; }
   .logo-main {
     font-size: 29px; font-weight: bold; letter-spacing: -1.5px;
@@ -476,7 +541,21 @@
     position: relative; cursor: pointer; overflow: hidden; margin-bottom: 6px; flex-shrink: 0;
   }
   .video-grid.list-layout .thumb-box { width: 140px; height: 105px; margin-bottom: 0; }
-  .thumb-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb-preview-placeholder {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #26354a 0%, #111824 55%, #30445f 100%);
+  }
+  .thumb-preview-placeholder::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,0.045) 14px 15px);
+  }
+  .thumb-play-mark {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; padding-left: 3px; border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 50%; color: #fff; background: rgba(0,0,0,0.48); font-size: 16px;
+    text-shadow: 0 1px 2px #000;
+  }
   .dur-badge { position: absolute; bottom: 3px; right: 3px; background: rgba(0,0,0,0.85); color: #fff; font-size: 10px; font-weight: bold; padding: 1px 4px; border-radius: 2px; }
   .hq-mini { position: absolute; top: 3px; left: 3px; background: var(--accent-primary); color: #fff; font-size: 9px; font-weight: bold; padding: 1px 3px; border-radius: 2px; }
 
@@ -504,7 +583,6 @@
     width: 104px; height: 60px; border: 1px solid #666; background: #141414;
     position: relative; flex-shrink: 0; overflow: hidden; cursor: pointer;
   }
-  .pop-cat-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   /* Sidebar */
   .side-module {
@@ -652,6 +730,13 @@
     width: 100%; height: calc(100vh - 30px); flex: 1;
   }
   #html5-video { width: 100%; height: 100%; background: #000; }
+  .video-idle-overlay {
+    position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+    padding: 20px; color: #dbeafe; text-align: center; font-size: 14px; font-weight: bold;
+    background: radial-gradient(ellipse at center, #202b3d 0%, #080b11 72%);
+    pointer-events: none;
+  }
+  .video-idle-overlay[hidden] { display: none !important; }
 
   #player-osd {
     position: absolute; top: 10px; left: 10px; z-index: 20;
@@ -767,6 +852,63 @@
   .rel-meta { display: flex; flex-direction: column; font-size: 11px; color: var(--text-muted); min-width: 0; overflow-wrap: anywhere; }
   .rel-title { font-size: 12px; font-weight: bold; color: var(--text-link); margin-bottom: 2px; line-height: 1.25; }
 
+  /* Internet Explorer tribute panel & unlockable theme toast */
+  .ie-tribute {
+    display: flex; align-items: center; gap: 11px; max-width: 760px;
+    margin: 0 auto 14px; padding: 9px 12px;
+    border: 1px solid #b5c6d8; border-radius: 4px;
+    background: #eef4fa; color: #334155;
+    cursor: pointer; user-select: none;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ie-tribute:hover {
+    border-color: #2b9ae8;
+    box-shadow: 0 2px 6px rgba(22, 120, 189, 0.22);
+    transform: translateY(-1px);
+  }
+  .ie-tribute:active {
+    transform: translateY(0);
+  }
+  .ie-tribute-mark {
+    width: 34px; height: 34px; line-height: 32px; flex: 0 0 34px;
+    border: 1px solid #175b9c; border-radius: 50%; text-align: center;
+    font-family: Arial, Helvetica, sans-serif; font-size: 27px; font-weight: bold;
+    font-style: italic; color: #ffffff;
+    background: #1678bd; background: linear-gradient(135deg, #58c4ee, #1261a7);
+    box-shadow: 0 0 0 1px rgba(245, 179, 1, 0.55);
+  }
+  .ie-tribute-copy { min-width: 0; }
+  .ie-tribute-copy strong { display: block; margin-bottom: 2px; color: #174b78; }
+  .ie-tribute-copy span { display: block; line-height: 1.4; }
+  body.dark-mode .ie-tribute { background: #1c202b; border-color: #3b445c; color: #e2e8f0; }
+  body.dark-mode .ie-tribute:hover { border-color: #60a5fa; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.28); }
+  body.dark-mode .ie-tribute-copy strong { color: #bfdbfe; }
+
+  .ie-mini-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 16px; height: 16px; border-radius: 50%; margin-left: 5px;
+    font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; font-style: italic;
+    color: #ffffff; background: linear-gradient(135deg, #58c4ee, #1261a7);
+    border: 1px solid #f5b301; vertical-align: -2px;
+  }
+
+  #ie-unlock-toast {
+    position: fixed; bottom: 38px; left: 50%; transform: translateX(-50%) translateY(16px);
+    z-index: 10000; display: none; align-items: center; gap: 10px;
+    background: linear-gradient(to bottom, #f5faff, #dbeeff);
+    border: 2px solid #1678bd; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 0 1px #f5b301;
+    border-radius: 5px; padding: 9px 14px; color: #0f294a;
+    font-size: 13px; font-weight: bold; max-width: 92vw;
+    opacity: 0; transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  #ie-unlock-toast.visible {
+    display: flex; opacity: 1; transform: translateX(-50%) translateY(0);
+  }
+  body.dark-mode #ie-unlock-toast {
+    background: linear-gradient(to bottom, #1e3352, #132238);
+    border-color: #3b9eff; color: #f1f5f9;
+  }
+
   /* 2009 Classic Multi-Column Footer */
   #footer {
     margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--border-main);
@@ -789,13 +931,17 @@
 </style>
 </head>
 <body>
+<div id="av-fall-layer" aria-hidden="true"></div>
 <script>
   try {
     if (localStorage.getItem("awesumview_theme") === "dark") {
       document.body.classList.add("dark-mode");
     }
-    if (localStorage.getItem("awesumview_accent") === "red") {
+    var savedAccent = localStorage.getItem("awesumview_accent");
+    if (savedAccent === "red") {
       document.body.classList.add("red-theme");
+    } else if (savedAccent === "ie") {
+      document.body.classList.add("ie-theme");
     }
   } catch (_e) {}
 </script>
@@ -827,7 +973,6 @@
 
   <div id="header">
     <div id="logo-box" onclick="navigateTo('home')">
-      <img id="logo-icon-img" src="./favicon.png?v=3" alt="AwesumView Icon" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./awesumview.png';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src=AV_PURPLE_ICON_URI;}else{this.style.display='none';}">
       <div class="logo-text-wrap">
         <div class="logo-main">Awesum<span class="logo-view">View</span></div>
         <div class="logo-tagline">Broadcast Yourself™ • V0.3 Ultimate</div>
@@ -880,6 +1025,16 @@
         <label class="theme-switch-label" for="red-theme-toggle">
           <input type="checkbox" id="red-theme-toggle" onchange="toggleRedTheme(this.checked)">
           <span id="red-theme-state-label">Off (Purple)</span>
+        </label>
+      </div>
+      <div class="settings-row" id="ie-theme-setting-row" style="display:none;">
+        <div>
+          <strong class="strong-text" style="display:block; font-size:12px;">Internet Explorer Theme <span class="ie-mini-badge" aria-hidden="true">e</span></strong>
+          <span class="muted-text" style="font-size:11px;">Secret Tribute Theme! Gives AwesumView the classic Internet Explorer blue &amp; golden-ring look (works in both Light and Dark mode).</span>
+        </div>
+        <label class="theme-switch-label" for="ie-theme-toggle">
+          <input type="checkbox" id="ie-theme-toggle" onchange="toggleIeTheme(this.checked)">
+          <span id="ie-theme-state-label">Off</span>
         </label>
       </div>
     </div>
@@ -939,7 +1094,7 @@
           <input type="text" id="reg-username" maxlength="20" placeholder="Choose a unique username">
         </div>
         <div class="field-row">
-          <label>Real Email Address</label>
+          <label>Account Email (used for sign-in)</label>
           <input type="email" id="reg-email" placeholder="you@example.com">
         </div>
         <div class="field-row">
@@ -1339,7 +1494,8 @@
       <div id="player-shell">
         <div id="video-screen">
           <div id="player-osd"></div>
-          <video id="html5-video" preload="metadata"></video>
+          <div id="video-idle-overlay" class="video-idle-overlay">Press Play to load this video</div>
+          <video id="html5-video" preload="none"></video>
         </div>
         <div id="player-controls">
           <button class="ctrl-btn" id="play-pause-btn" onclick="togglePlay()">Pause</button>
@@ -1448,6 +1604,13 @@
 
   <!-- 2009 Classic Multi-Column Footer -->
   <div id="footer">
+    <div class="ie-tribute" role="button" tabindex="0" aria-label="Internet Explorer tribute" onclick="unlockIeThemeEasterEgg()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();unlockIeThemeEasterEgg();}">
+      <div class="ie-tribute-mark" aria-hidden="true">e</div>
+      <div class="ie-tribute-copy">
+        <strong>A Tribute to Internet Explorer</strong>
+        <span>For the classic blue “e”, the early days of browsing, and the memories made along the way. You will always be part of the web’s story.</span>
+      </div>
+    </div>
     <div class="footer-cols">
       <div class="footer-col">
         <strong>AwesumView</strong>
@@ -1479,12 +1642,58 @@
 </div>
 
 <div id="corner-version">AwesumView V0.3 Ultimate</div>
+<div id="ie-unlock-toast" role="status" aria-live="polite">
+  <div class="ie-tribute-mark" style="width:26px;height:26px;line-height:24px;flex:0 0 26px;font-size:20px;" aria-hidden="true">e</div>
+  <span id="ie-unlock-toast-text">IE theme get! Check settings!</span>
+  <button type="button" class="glossy-btn" style="height:23px;padding:0 8px;font-size:11px;" onclick="openSettingsFromIeToast()">Open Settings</button>
+  <button type="button" class="glossy-btn" style="height:23px;padding:0 7px;font-size:11px;" onclick="hideIeUnlockToast()" aria-label="Close">×</button>
+</div>
 
 <script>
   const AV_PURPLE_ICON_URI = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b042ff%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236d18d6%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23581c87%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%2254%22%20height%3D%2227%22%20rx%3D%2211%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.24%22/%3E%3Cpolygon%20points%3D%2224%2C18%2024%2C46%2048%2C32%22%20fill%3D%22%232e1065%22%20fill-opacity%3D%220.45%22/%3E%3Cpolygon%20points%3D%2223%2C16%2023%2C44%2047%2C30%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E";
   const AV_RED_ICON_URI = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ff4d4d%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23cc0000%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2214%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%2254%22%20height%3D%2227%22%20rx%3D%2211%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.24%22/%3E%3Cpolygon%20points%3D%2224%2C18%2024%2C46%2048%2C32%22%20fill%3D%22%23450a0a%22%20fill-opacity%3D%220.45%22/%3E%3Cpolygon%20points%3D%2223%2C16%2023%2C44%2047%2C30%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E";
+  const AV_IE_ICON_URI = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ieg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2358c4ee%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231261a7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2226%22%20fill%3D%22url%28%23ieg%29%22%20stroke%3D%22%230d4785%22%20stroke-width%3D%223%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2233%22%20rx%3D%2229%22%20ry%3D%2211%22%20transform%3D%22rotate%28-24%2032%2033%29%22%20fill%3D%22none%22%20stroke%3D%22%23f5b301%22%20stroke-width%3D%223.5%22/%3E%3Ctext%20x%3D%2231%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22bold%22%20font-style%3D%22italic%22%20fill%3D%22%23ffffff%22%3Ee%3C/text%3E%3C/svg%3E";
   const SUPABASE_URL = "https://nepzxtyvegcducaklbpa.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MU-XJMDAXoig_GBqXadANg_ypqGhqEH";
+  const MEDIA_WORKER_URL = "https://awesumview-media.tannerman501.workers.dev";
+
+  /*
+   * Bound stalled Supabase Auth token requests so the sign-in form cannot
+   * remain disabled forever. Database, storage, and other requests retain
+   * the browser's normal fetch behavior.
+   */
+  function avSupabaseFetch(input, init) {
+    var nativeFetch = window.fetch;
+    var requestUrl = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    var isAuthTokenRequest = requestUrl.indexOf("/auth/v1/token") !== -1;
+
+    if (!nativeFetch) {
+      return Promise.reject(new Error("This browser does not provide the Fetch API required by the Supabase client."));
+    }
+    if (!isAuthTokenRequest || typeof window.AbortController !== "function") {
+      return nativeFetch.apply(window, arguments);
+    }
+
+    var controller = new window.AbortController();
+    var requestInit = {};
+    var sourceInit = init || {};
+    for (var key in sourceInit) {
+      if (Object.prototype.hasOwnProperty.call(sourceInit, key)) requestInit[key] = sourceInit[key];
+    }
+    requestInit.signal = controller.signal;
+
+    var timeoutId = window.setTimeout(function () {
+      controller.abort();
+    }, 18000);
+
+    return nativeFetch.call(window, input, requestInit).then(function (response) {
+      window.clearTimeout(timeoutId);
+      return response;
+    }, function (error) {
+      window.clearTimeout(timeoutId);
+      throw error;
+    });
+  }
 
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
@@ -1492,6 +1701,9 @@
       autoRefreshToken: true,
       detectSessionInUrl: true,
       lock: async (_name, _acquireTimeout, fn) => await fn()
+    },
+    global: {
+      fetch: avSupabaseFetch
     }
   });
 
@@ -1517,6 +1729,7 @@
   let currentVolumePct = 100;
   let osdTimer = null;
   let lastAuthUserId = undefined;
+  let signInInProgress = false;
   let isHQMode = true;
   const pageLoadedAt = Date.now();
   const videoEl = document.getElementById("html5-video");
@@ -1631,10 +1844,110 @@
     if (sideBadges) sideBadges.innerHTML = bHtml;
   }
 
-  /* Theme (Light / Dark Mode + Purple / Classic Red Theme) + Settings Sync */
+  /* Internet Explorer Tribute Easter Egg Unlock + Notification Toast */
+  let ieToastTimer = null;
+
+  function isIeThemeUnlocked() {
+    if (document.body.classList.contains("ie-theme")) return true;
+    try {
+      return localStorage.getItem("awesumview_ie_unlocked") === "1";
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function showIeUnlockToast(message) {
+    const toast = document.getElementById("ie-unlock-toast");
+    const textEl = document.getElementById("ie-unlock-toast-text");
+    if (!toast) return;
+    if (textEl && message) textEl.textContent = message;
+    toast.style.display = "flex";
+    window.requestAnimationFrame(function () {
+      toast.classList.add("visible");
+    });
+    if (ieToastTimer) window.clearTimeout(ieToastTimer);
+    ieToastTimer = window.setTimeout(hideIeUnlockToast, 7000);
+  }
+
+  function hideIeUnlockToast() {
+    const toast = document.getElementById("ie-unlock-toast");
+    if (!toast) return;
+    toast.classList.remove("visible");
+    window.setTimeout(function () {
+      if (!toast.classList.contains("visible")) {
+        toast.style.display = "none";
+      }
+    }, 200);
+  }
+
+  function openSettingsFromIeToast() {
+    hideIeUnlockToast();
+    document.getElementById("auth-panel").style.display = "none";
+    document.getElementById("upload-panel").style.display = "none";
+    const settingsPanel = document.getElementById("settings-panel");
+    syncSettingsUI();
+    settingsPanel.style.display = "block";
+    settingsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function unlockIeThemeEasterEgg() {
+    try {
+      localStorage.setItem("awesumview_ie_unlocked", "1");
+    } catch (_e) {}
+    syncSettingsUI();
+    showIeUnlockToast("IE theme get! Check settings!");
+  }
+
+  /* Theme (Light / Dark Mode + Purple / Classic Red / Unlockable IE Theme) + Settings Sync */
+  let avFallingMode = null;
+  function refreshFallingDecorations() {
+    const layer = document.getElementById("av-fall-layer");
+    if (!layer) return;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      layer.innerHTML = "";
+      layer.style.display = "none";
+      avFallingMode = null;
+      return;
+    }
+    layer.style.display = "block";
+    const useIeIcons = document.body.classList.contains("ie-theme");
+    const nextMode = useIeIcons ? "ie" : "snow";
+    if (avFallingMode === nextMode && layer.childElementCount > 0) return;
+    avFallingMode = nextMode;
+    layer.innerHTML = "";
+
+    const particleCount = useIeIcons ? 18 : 30;
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement("span");
+      particle.className = useIeIcons ? "av-fall-item av-ie-flake" : "av-fall-item av-snowflake";
+      particle.style.left = (Math.random() * 100).toFixed(2) + "%";
+      const duration = (useIeIcons ? 10 : 8) + Math.random() * (useIeIcons ? 8 : 7);
+      particle.style.animationDuration = duration.toFixed(2) + "s";
+      particle.style.animationDelay = (-Math.random() * duration).toFixed(2) + "s";
+      particle.style.setProperty("--av-drift", ((Math.random() * 100) - 50).toFixed(0) + "px");
+      if (useIeIcons) {
+        const icon = document.createElement("img");
+        icon.src = "./ie.png";
+        icon.alt = "";
+        icon.onerror = function () {
+          this.onerror = null;
+          this.src = AV_IE_ICON_URI;
+        };
+        particle.appendChild(icon);
+      } else {
+        particle.textContent = "❄";
+        particle.style.fontSize = (12 + Math.random() * 9).toFixed(0) + "px";
+      }
+      layer.appendChild(particle);
+    }
+  }
+
   function syncSettingsUI() {
     const isDark = document.body.classList.contains("dark-mode");
     const isRed = document.body.classList.contains("red-theme");
+    const isIe = document.body.classList.contains("ie-theme");
+    const ieUnlocked = isIeThemeUnlocked();
 
     const darkCheckbox = document.getElementById("dark-mode-toggle");
     const darkLabel = document.getElementById("dark-mode-state-label");
@@ -1644,10 +1957,21 @@
     const redCheckbox = document.getElementById("red-theme-toggle");
     const redLabel = document.getElementById("red-theme-state-label");
     if (redCheckbox) redCheckbox.checked = isRed;
-    if (redLabel) redLabel.textContent = isRed ? "On (Classic Red)" : "Off (Purple)";
+    if (redLabel) redLabel.textContent = isRed ? "On (Classic Red)" : (isIe ? "Off (IE Active)" : "Off (Purple)");
+
+    const ieRow = document.getElementById("ie-theme-setting-row");
+    const ieCheckbox = document.getElementById("ie-theme-toggle");
+    const ieLabel = document.getElementById("ie-theme-state-label");
+    if (ieRow) ieRow.style.display = ieUnlocked ? "flex" : "none";
+    if (ieCheckbox) ieCheckbox.checked = isIe;
+    if (ieLabel) ieLabel.textContent = isIe ? "On (Internet Explorer)" : "Off";
 
     const favLink = document.getElementById("dynamic-favicon");
-    if (favLink) favLink.href = isRed ? AV_RED_ICON_URI : AV_PURPLE_ICON_URI;
+    if (favLink) favLink.href = isIe ? AV_IE_ICON_URI : (isRed ? AV_RED_ICON_URI : AV_PURPLE_ICON_URI);
+
+    const cornerVer = document.getElementById("corner-version");
+    if (cornerVer) cornerVer.textContent = isIe ? "AwesumView V0.3 Ultimate • IE Edition" : "AwesumView V0.3 Ultimate";
+    refreshFallingDecorations();
 
     const prefs = getPlayerPrefs();
     const wideCb = document.getElementById("pref-player-wide");
@@ -1690,8 +2014,24 @@
 
   function toggleRedTheme(enableRed) {
     document.body.classList.toggle("red-theme", !!enableRed);
+    if (enableRed) {
+      document.body.classList.remove("ie-theme");
+    }
     try {
-      localStorage.setItem("awesumview_accent", enableRed ? "red" : "purple");
+      localStorage.setItem("awesumview_accent", enableRed ? "red" : (document.body.classList.contains("ie-theme") ? "ie" : "purple"));
+    } catch (_e) {}
+    syncSettingsUI();
+  }
+
+  function toggleIeTheme(enableIe) {
+    const active = !!enableIe;
+    document.body.classList.toggle("ie-theme", active);
+    if (active) {
+      document.body.classList.remove("red-theme");
+    }
+    try {
+      if (active) localStorage.setItem("awesumview_ie_unlocked", "1");
+      localStorage.setItem("awesumview_accent", active ? "ie" : (document.body.classList.contains("red-theme") ? "red" : "purple"));
     } catch (_e) {}
     syncSettingsUI();
   }
@@ -1717,9 +2057,10 @@
   }
 
   function isOwnerUser() {
-    if (!currentUser) return false;
-    if ((currentUser.email || "").toLowerCase() === PRIMARY_OWNER_EMAIL.toLowerCase()) return true;
-    return !!(currentProfile && currentProfile.role === "owner");
+    // Owner privileges come from the protected Supabase profile role.
+    // Never embed a personal email address in this public client-side file.
+    if (!currentUser || !currentProfile) return false;
+    return currentProfile.role === "owner";
   }
 
   function isStaffUser() {
@@ -2049,7 +2390,13 @@
   }
 
   function hideAllMainViews() {
-    videoEl.pause();
+    if (videoEl) {
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      delete videoEl.dataset.pendingSrc;
+      videoEl.preload = "none";
+      videoEl.load();
+    }
     document.getElementById("home-view").style.display = "none";
     document.getElementById("directory-view").style.display = "none";
     document.getElementById("forums-view").style.display = "none";
@@ -2262,13 +2609,26 @@
   function buildThumbnailElement(vid, wrapperClass) {
     const wrap = document.createElement("div");
     wrap.className = wrapperClass;
+    wrap.setAttribute("role", "button");
+    wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("aria-label", "Play " + safeVideoTitle(vid.title));
     wrap.onclick = () => openWatch(vid.id);
+    wrap.onkeydown = (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openWatch(vid.id);
+      }
+    };
 
-    const preview = document.createElement("video");
-    preview.src = vid.video_url;
-    preview.muted = true;
-    preview.playsInline = true;
-    preview.preload = "metadata";
+    // Do not attach a video URL to feed thumbnails. Metadata preloads on every
+    // card were creating unnecessary Supabase Storage egress while scrolling.
+    const preview = document.createElement("div");
+    preview.className = "thumb-preview-placeholder";
+    preview.setAttribute("aria-hidden", "true");
+    const playMark = document.createElement("span");
+    playMark.className = "thumb-play-mark";
+    playMark.textContent = "▶";
+    preview.appendChild(playMark);
 
     const durBadge = document.createElement("span");
     durBadge.className = "dur-badge";
@@ -2277,13 +2637,6 @@
     const hqBadge = document.createElement("span");
     hqBadge.className = "hq-mini";
     hqBadge.textContent = "HQ";
-
-    preview.addEventListener("loadedmetadata", () => {
-      if (preview.duration && isFinite(preview.duration)) {
-        durBadge.textContent = formatTime(preview.duration);
-        try { preview.currentTime = Math.min(0.8, preview.duration * 0.15); } catch (_e) {}
-      }
-    });
 
     wrap.appendChild(preview);
     wrap.appendChild(hqBadge);
@@ -3024,7 +3377,7 @@
           banBtn.className = p.is_banned ? "approve-btn" : "danger-btn";
           banBtn.textContent = p.is_banned ? "Unban User" : "Ban User (Supabase)";
           banBtn.onclick = async () => {
-            if (!p.is_banned && !confirm(`Ban ${p.username} on Supabase, block their IP/device, and delete all their videos/comments?`)) return;
+            if (!p.is_banned && !confirm(`Ban ${p.username} on Supabase and block their IP/device? Their existing videos, comments, and forum posts will be preserved.`)) return;
             banBtn.disabled = true;
             const targetBan = !p.is_banned;
             const { error } = await sb.rpc("admin_ban_user", { p_user_id: p.id, p_ban: targetBan });
@@ -3040,15 +3393,9 @@
         if (p.is_banned) {
           const purgeBtn = document.createElement("button");
           purgeBtn.className = "danger-btn";
-          purgeBtn.textContent = "Purge Name";
-          purgeBtn.onclick = async () => {
-            if (!confirm(`Permanently erase ${p.username}'s profile row while keeping their IP/device banned?`)) return;
-            purgeBtn.disabled = true;
-            const { error } = await sb.rpc("admin_purge_user", { p_user_id: p.id });
-            if (error) { setAdminStatus("Purge error: " + error.message, true); purgeBtn.disabled = false; return; }
-            setAdminStatus(`Purged ${p.username}'s row from the roster (IP/device remains banned).`);
-            await renderAdminPanel();
-          };
+          purgeBtn.textContent = "Purge disabled (protect content)";
+          purgeBtn.disabled = true;
+          purgeBtn.title = "Account purging is disabled so existing videos and community content are not deleted.";
           cell.appendChild(purgeBtn);
         }
       } else {
@@ -3170,10 +3517,18 @@
 
     document.getElementById("progress-fill").style.width = "0%";
     document.getElementById("time-display").textContent = "0:00 / 0:00";
-    videoEl.src = vid.video_url;
+    videoEl.pause();
+    videoEl.removeAttribute("src");
+    videoEl.preload = "none";
+    videoEl.dataset.pendingSrc = vid.video_url || "";
+    videoEl.load();
+    const idleOverlay = document.getElementById("video-idle-overlay");
+    if (idleOverlay) {
+      idleOverlay.textContent = "Press Play to load this video";
+      idleOverlay.hidden = false;
+    }
     applyVolumePct(currentVolumePct, false);
-    videoEl.play().catch(() => {});
-    document.getElementById("play-pause-btn").textContent = "Pause";
+    document.getElementById("play-pause-btn").textContent = "Play";
 
     if (prefs.defaultFullscreen) {
       const shell = document.getElementById("player-shell");
@@ -3553,55 +3908,127 @@
     }
   }
 
+  function getSignInErrorMessage(err) {
+    var message = (err && err.message) ? String(err.message) : "Unknown sign-in error";
+    var status = (err && typeof err.status !== "undefined") ? Number(err.status) : null;
+    var isAbort = (err && err.name === "AbortError") || /abort(ed)?|timed? out/i.test(message);
+    var isNetworkFailure = status === 0 ||
+      /failed to fetch|networkerror|network request failed|load failed|http\s*0|fetch failed|cors/i.test(message);
+
+    if (isAbort) {
+      return "Supabase Auth did not respond within 18 seconds. The request was cancelled. Check the browser connection, privacy extensions, firewall, or Supabase availability. This does not mean the password is wrong.";
+    }
+    if (isNetworkFailure) {
+      return "Could not reach Supabase Auth (network / HTTP 0 error). Check the browser connection, privacy extensions, firewall, or Supabase availability. This does not mean the password is wrong. Details: " + message;
+    }
+    return "Sign in failed: " + message;
+  }
+
   async function signInUser() {
-    const email = document.getElementById("login-email").value.trim();
-    const password = document.getElementById("login-password").value;
+    const emailEl = document.getElementById("login-email");
+    const passwordEl = document.getElementById("login-password");
     const statusEl = document.getElementById("auth-status");
     const btnEl = document.getElementById("login-submit-btn");
+    const email = emailEl ? emailEl.value.trim() : "";
+    const password = passwordEl ? passwordEl.value : "";
+    var slowStatusTimer = null;
+    var fallbackTimeout = null;
+
+    if (signInInProgress) return;
 
     if (!email || !password) {
       statusEl.textContent = "Enter your email and password.";
       return;
     }
 
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      statusEl.textContent = "Supabase's browser library did not load. Refresh the page and check whether the CDN is blocked.";
+      return;
+    }
+
+    signInInProgress = true;
     if (btnEl) btnEl.disabled = true;
     statusEl.textContent = "Signing in...";
 
-    try {
-      const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("Sign-in timed out. Check your connection or browser privacy shields.")), 12000)
-      );
+    slowStatusTimer = window.setTimeout(function () {
+      if (signInInProgress) {
+        statusEl.textContent = "Supabase Auth is taking longer than usual. Checking the connection...";
+      }
+    }, 7000);
 
-      const { data, error } = await Promise.race([
-        sb.auth.signInWithPassword({ email, password }),
-        timeoutPromise
-      ]);
+    try {
+      var authPromise = sb.auth.signInWithPassword({ email: email, password: password });
+      var fallbackPromise = new Promise(function (_resolve, reject) {
+        fallbackTimeout = window.setTimeout(function () {
+          reject(new Error("Supabase Auth timed out after 22 seconds. The browser could not complete the request."));
+        }, 22000);
+      });
+      var result = await Promise.race([authPromise, fallbackPromise]);
+      var data = result && result.data;
+      var error = result && result.error;
 
       if (error) {
-        statusEl.textContent = "Sign in failed: " + error.message;
+        statusEl.textContent = getSignInErrorMessage(error);
         return;
       }
 
-      if (data && data.user) {
-        lastAuthUserId = data.user.id;
-        await updateAuthState(data.user);
+      if (!data || !data.user) {
+        statusEl.textContent = "Supabase did not return a user after sign-in. Please try again.";
+        return;
       }
 
-      statusEl.textContent = "";
-      await refreshAllData();
-      handleRoute();
+      lastAuthUserId = data.user.id;
+      statusEl.textContent = "Signed in. Loading AwesumView...";
+
+      try {
+        await updateAuthState(data.user);
+        await refreshAllData();
+        handleRoute();
+        statusEl.textContent = "";
+      } catch (postAuthError) {
+        console.error("AwesumView post-login loading error:", postAuthError);
+        statusEl.textContent = "You are signed in, but some AwesumView data could not load. Refresh the page. Details: " +
+          ((postAuthError && postAuthError.message) ? postAuthError.message : "Unknown loading error");
+      }
     } catch (err) {
       console.error("AwesumView sign-in error:", err);
-      statusEl.textContent = "Sign in failed: " + (err && err.message ? err.message : "Network or browser storage blocked.");
+      statusEl.textContent = getSignInErrorMessage(err);
     } finally {
+      if (slowStatusTimer !== null) window.clearTimeout(slowStatusTimer);
+      if (fallbackTimeout !== null) window.clearTimeout(fallbackTimeout);
+      signInInProgress = false;
       if (btnEl) btnEl.disabled = false;
-      if (statusEl.textContent === "Signing in...") {
-        statusEl.textContent = "";
-      }
     }
   }
 
   async function signOutUser() { await sb.auth.signOut(); handleRoute(); }
+
+  function getCloudflareMediaKey(videoUrl) {
+    if (!videoUrl || typeof videoUrl !== "string") return null;
+    const prefix = MEDIA_WORKER_URL + "/v/";
+    if (videoUrl.indexOf(prefix) !== 0) return null;
+    return videoUrl.slice(prefix.length);
+  }
+
+  async function deleteCloudflareMediaObject(videoUrl) {
+    const objectKey = getCloudflareMediaKey(videoUrl);
+    if (!objectKey) return true;
+
+    const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+    if (sessionError) throw sessionError;
+    const accessToken = sessionData && sessionData.session && sessionData.session.access_token;
+    if (!accessToken) throw new Error("Your session expired. Sign in again and retry.");
+
+    const response = await fetch(videoUrl, {
+      method: "DELETE",
+      headers: { "Authorization": "Bearer " + accessToken }
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error(body.error || "Cloudflare could not delete this video object (HTTP " + response.status + ").");
+    }
+    return true;
+  }
 
   async function uploadVideo(e) {
     e.preventDefault();
@@ -3622,48 +4049,97 @@
     if (!file) return;
 
     const sizeMB = file.size / (1024 * 1024);
-    if (sizeMB > 50) { statusEl.textContent = `File is ${sizeMB.toFixed(1)} MB (max 50 MB).`; return; }
-
-    btn.disabled = true;
-    statusEl.textContent = `Uploading "${file.name}" (${sizeMB.toFixed(1)} MB)... Please wait.`;
-
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const filePath = `${currentUser.id}/${Date.now()}_${safeName}`;
-    const { error: uploadErr } = await sb.storage.from("videos").upload(filePath, file, { cacheControl: "3600", upsert: false });
-
-    if (uploadErr) { statusEl.textContent = "Upload failed: " + uploadErr.message; btn.disabled = false; return; }
-
-    const { data: pubData } = sb.storage.from("videos").getPublicUrl(filePath);
-    const { data: inserted, error: dbErr } = await sb.from("videos").insert([{
-      title, category, description, author_name: getUsername(currentUser), author_id: currentUser.id, video_url: pubData.publicUrl
-    }]).select().single();
-
-    btn.disabled = false;
-    if (dbErr) {
-      statusEl.textContent = dbErr.message.includes("row-level security")
-        ? `Daily upload limit reached (${stats.limit} videos per 24h).`
-        : "Database error: " + dbErr.message;
+    if (sizeMB > 50) {
+      statusEl.textContent = `File is ${sizeMB.toFixed(1)} MB (max 50 MB).`;
       return;
     }
 
-    statusEl.textContent = "";
-    document.getElementById("upload-form").reset();
-    document.getElementById("upload-panel").style.display = "none";
-    await refreshAllData();
-    openWatch(inserted.id);
+    btn.disabled = true;
+    statusEl.textContent = `Uploading "${file.name}" (${sizeMB.toFixed(1)} MB) to Cloudflare... Please wait.`;
+
+    let uploadedVideoUrl = "";
+    try {
+      const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+      if (sessionError) throw sessionError;
+      const accessToken = sessionData && sessionData.session && sessionData.session.access_token;
+      if (!accessToken) throw new Error("Your session expired. Sign in again before uploading.");
+
+      const uploadResponse = await fetch(MEDIA_WORKER_URL + "/upload", {
+        method: "PUT",
+        headers: {
+          "Authorization": "Bearer " + accessToken,
+          "Content-Type": file.type || "application/octet-stream"
+        },
+        body: file
+      });
+
+      const uploadResult = await uploadResponse.json().catch(() => ({}));
+      if (!uploadResponse.ok) {
+        throw new Error(uploadResult.error || "Cloudflare upload failed (HTTP " + uploadResponse.status + ").");
+      }
+      if (!uploadResult.video_url) {
+        throw new Error("Cloudflare accepted the upload but did not return a video URL.");
+      }
+      uploadedVideoUrl = uploadResult.video_url;
+
+      const { data: inserted, error: dbErr } = await sb.from("videos").insert([{
+        title,
+        category,
+        description,
+        author_name: getUsername(currentUser),
+        author_id: currentUser.id,
+        video_url: uploadedVideoUrl
+      }]).select().single();
+
+      if (dbErr) {
+        try {
+          await deleteCloudflareMediaObject(uploadedVideoUrl);
+          uploadedVideoUrl = "";
+        } catch (cleanupError) {
+          console.warn("AwesumView could not clean up the unlisted R2 upload:", cleanupError);
+        }
+        statusEl.textContent = dbErr.message && dbErr.message.toLowerCase().includes("row-level security")
+          ? `Daily upload limit reached (${stats.limit} videos per 24h), or your account is not approved.`
+          : "Database error: " + dbErr.message;
+        return;
+      }
+
+      statusEl.textContent = "";
+      document.getElementById("upload-form").reset();
+      document.getElementById("upload-panel").style.display = "none";
+      await refreshAllData();
+      openWatch(inserted.id);
+    } catch (err) {
+      console.error("AwesumView Cloudflare upload error:", err);
+      statusEl.textContent = "Upload failed: " + (err && err.message ? err.message : "Unknown error.");
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   async function deleteVideoAsOwner(vid) {
     if (!currentUser || vid.author_id !== currentUser.id) return;
     if (!confirm(`Delete your video "${safeVideoTitle(vid.title)}" permanently?`)) return;
-    const marker = "/object/public/videos/";
-    const idx = vid.video_url.indexOf(marker);
-    if (idx !== -1) {
-      await sb.storage.from("videos").remove([decodeURIComponent(vid.video_url.slice(idx + marker.length))]);
+
+    try {
+      const mediaKey = getCloudflareMediaKey(vid.video_url);
+      if (mediaKey) {
+        await deleteCloudflareMediaObject(vid.video_url);
+      } else {
+        const marker = "/object/public/videos/";
+        const idx = vid.video_url.indexOf(marker);
+        if (idx !== -1) {
+          await sb.storage.from("videos").remove([decodeURIComponent(vid.video_url.slice(idx + marker.length))]);
+        }
+      }
+
+      const { error } = await sb.from("videos").delete().eq("id", vid.id).eq("author_id", currentUser.id);
+      if (error) throw error;
+      await refreshAllData();
+      navigateTo("home");
+    } catch (err) {
+      alert("Could not delete the video: " + (err && err.message ? err.message : "Unknown error."));
     }
-    await sb.from("videos").delete().eq("id", vid.id).eq("author_id", currentUser.id);
-    await refreshAllData();
-    navigateTo("home");
   }
 
   function deleteActiveVideoAsOwner() { if (activeVideo) deleteVideoAsOwner(activeVideo); }
@@ -3671,7 +4147,19 @@
   async function deleteActiveVideoAsStaff() {
     if (!activeVideo || !isStaffUser()) return;
     if (!confirm(`Staff Delete "${safeVideoTitle(activeVideo.title)}"?`)) return;
-    await sb.rpc("admin_delete_video", { p_video_id: activeVideo.id });
+
+    const videoToDelete = activeVideo;
+    const { error } = await sb.rpc("admin_delete_video", { p_video_id: videoToDelete.id });
+    if (error) {
+      alert("Database could not delete this video: " + error.message);
+      return;
+    }
+
+    try {
+      await deleteCloudflareMediaObject(videoToDelete.video_url);
+    } catch (cleanupError) {
+      console.warn("Staff deleted the database record, but the R2 object could not be removed:", cleanupError);
+    }
     await refreshAllData();
     navigateTo("home");
   }
@@ -3679,9 +4167,22 @@
   /* Player Controls */
   videoEl.addEventListener("timeupdate", () => { if (videoEl.duration && isFinite(videoEl.duration)) updateProgressUI(videoEl.currentTime); });
   videoEl.addEventListener("loadedmetadata", () => { if (videoEl.duration && isFinite(videoEl.duration)) document.getElementById("time-display").textContent = "0:00 / " + formatTime(videoEl.duration); });
-  videoEl.addEventListener("play", () => { document.getElementById("play-pause-btn").textContent = "Pause"; });
+  videoEl.addEventListener("play", () => {
+    document.getElementById("play-pause-btn").textContent = "Pause";
+    const idleOverlay = document.getElementById("video-idle-overlay");
+    if (idleOverlay) idleOverlay.hidden = true;
+  });
   videoEl.addEventListener("pause", () => { document.getElementById("play-pause-btn").textContent = "Play"; });
   videoEl.addEventListener("ended", () => { document.getElementById("play-pause-btn").textContent = "Play"; });
+  videoEl.addEventListener("error", () => {
+    if (!videoEl.getAttribute("src")) return;
+    const idleOverlay = document.getElementById("video-idle-overlay");
+    if (idleOverlay) {
+      idleOverlay.textContent = "Video failed to load. Check the file or Storage access, then press Play to retry.";
+      idleOverlay.hidden = false;
+    }
+    document.getElementById("play-pause-btn").textContent = "Play";
+  });
 
   function formatTime(sec) {
     const safeSec = Math.max(0, Math.floor(sec || 0));
@@ -3689,8 +4190,30 @@
   }
 
   function togglePlay() {
-    if (videoEl.paused) videoEl.play();
-    else videoEl.pause();
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      // The Storage URL is assigned only in response to the visitor's Play action.
+      if (!videoEl.getAttribute("src")) {
+        const pendingSrc = videoEl.dataset.pendingSrc || "";
+        if (!pendingSrc) return;
+        videoEl.preload = "none";
+        videoEl.src = pendingSrc;
+        videoEl.load();
+      }
+      const playAttempt = videoEl.play();
+      if (playAttempt && typeof playAttempt.catch === "function") {
+        playAttempt.catch(() => {
+          const idleOverlay = document.getElementById("video-idle-overlay");
+          if (idleOverlay) {
+            idleOverlay.textContent = "Playback could not start. Press Play to try again.";
+            idleOverlay.hidden = false;
+          }
+          document.getElementById("play-pause-btn").textContent = "Play";
+        });
+      }
+    } else {
+      videoEl.pause();
+    }
   }
 
   function seekVideo(e) {
